@@ -33,7 +33,7 @@ You keep doing the creative work (modeling, design). You say "send it to the Kit
 In Claude Code:
 
 ```
-/plugin marketplace add <github-user>/<this-repo>
+/plugin marketplace add gupolicarpo/bannerlord-ai-skills
 /plugin install bannerlord-modding@bannerlord-modding
 ```
 
