@@ -49,8 +49,10 @@ Without any bridge, through UI Automation plus synthetic mouse/keyboard, with te
 8. change the source in `AssetSources` and reopen;
 9. console `resource.pack_folder Modules/<BL_MODULE>/Assets/<folder>` reimports only what changed.
 
-An optional editor bridge (a custom module that exposes editor entities, cameras, screenshots and the Kit console to an
-MCP server) makes steps 2 and 9 and scene work possible without clicking; it is not included in this plugin.
+The editor bridge bundled with this plugin (`${CLAUDE_PLUGIN_ROOT}/editor-bridge`, module `BLEditorBridge` + MCP server
+`bannerlord-editor`) exposes editor entities, prefabs, terrain, camera, renders/screenshots and the Kit console. It makes
+steps 2 and 9 and scene work possible without clicking. Install it once with `editor-bridge/install.ps1` (game and Kit
+closed); see `editor-bridge/README.md`. `kit_launch.ps1` and the pipeline use it automatically when it is installed.
 
 Step-by-step and pitfalls: `references/reverse-engineering.md`, section "Kit automation". For a whole asset
 (Blender -> FBX -> textures -> Kit) use the `bannerlord-pipeline` skill, which chains these scripts.

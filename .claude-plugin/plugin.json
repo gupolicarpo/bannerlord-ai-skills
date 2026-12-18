@@ -1,7 +1,7 @@
 {
   "name": "bannerlord-modding",
   "version": "1.0.0",
-  "description": "Claude Code skills for Mount & Blade II: Bannerlord modding: Blender armor/creature pipeline, textures, Modding Kit automation and read-only game data queries.",
+  "description": "Claude Code skills and an editor bridge for Mount & Blade II: Bannerlord modding: Blender armor/creature pipeline, textures, Modding Kit automation, scene editor control over MCP and read-only game data queries.",
   "license": "MIT",
   "keywords": [
     "bannerlord",
@@ -9,5 +9,13 @@
     "blender",
     "modding-kit",
     "gamedev"
-  ]
+  ],
+  "mcpServers": {
+    "bannerlord-editor": {
+      "command": "python",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/editor-bridge/mcp_server/bl_editor_mcp.py"
+      ]
+    }
+  }
 }

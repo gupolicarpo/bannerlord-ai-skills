@@ -4,7 +4,8 @@ Stages: a export | b textures | c copy to AssetSources | d kit_import (Kit UI au
   asset_pipeline.py --blend X.blend --object Y --module MyModule --folder F [--kind static|armor]
       [--textures DIR] [--stage a|b|c|d|e|f|all] [--dry-run] [--i-am-away] [--modules-root PATH]
 Config (environment): BANNERLORD_DIR (game root), BL_MODULE (default for --module), BLENDER_EXE (default "blender"),
-BL_WORK_DIR (work folder; default: next to the .blend), BL_EDITOR_MCP_CALL (optional editor console helper, not included).
+BL_WORK_DIR (work folder; default: next to the .blend), BL_EDITOR_MCP_CALL (editor console helper; default: the bundled editor-bridge/mcp_server/mcp_call.py when the
+BLEditorBridge module is installed in the game).
 'all' = a,b,c,d,e. 'f' is explicit only (always runs; forces a/b again). Stages already 'ok' in the manifest are skipped
 unless --force. --dry-run prints every command and touches nothing (the manifest is not written either).
 Needs numpy + Pillow for the texture checks. No publish stage on purpose.
@@ -17,11 +18,14 @@ KIT = os.path.join(SK, "bannerlord-kit", "scripts")
 BAKE = os.path.join(SK, "bannerlord-texturing", "scripts", "bake_bannerlord_maps.py")
 ARMOR = os.path.join(SK, "bannerlord-art", "scripts", "art_armor.py")
 EXPORT_STATIC = os.path.join(HERE, "export_static_fbx.py")
-# Optional helper that sends a console command to the running Kit (not included; set the env var to use it).
-MCP_CALL = os.environ.get("BL_EDITOR_MCP_CALL", "")
 BLENDER = os.environ.get("BLENDER_EXE", "blender")
 GAME_DIR = os.environ.get("BANNERLORD_DIR", r"C:\Program Files (x86)\Steam\steamapps\common\Mount & Blade II Bannerlord")
 GAME_MODULES = os.path.join(GAME_DIR, "Modules")
+# Helper that sends a console command to the running Kit through the bundled editor bridge (editor-bridge/ in this
+# plugin). Used only when the BLEditorBridge module is installed in the game, or when BL_EDITOR_MCP_CALL is set.
+_BUNDLED_CALL = os.path.normpath(os.path.join(HERE, "..", "..", "..", "editor-bridge", "mcp_server", "mcp_call.py"))
+MCP_CALL = os.environ.get("BL_EDITOR_MCP_CALL") or (
+    _BUNDLED_CALL if os.path.isdir(os.path.join(GAME_MODULES, "BLEditorBridge")) and os.path.isfile(_BUNDLED_CALL) else "")
 STAGES = ["a", "b", "c", "d", "e"]
 
 
@@ -339,7 +343,7 @@ def stage_f(c):
     if not changed and not c.dry:
         return {"changed": [], "note": "nothing changed, no reimport needed"}
     if not MCP_CALL:
-        raise Fail("stage f needs BL_EDITOR_MCP_CALL (optional editor console helper, not included); "
+        raise Fail("stage f needs the editor bridge (install editor-bridge/ from this plugin, or set BL_EDITOR_MCP_CALL); "
                    "alternatively re-import the changed files by hand in the Kit")
     steps = [("f1_launch", ps("kit_launch.ps1"), 1300),
              ("f2_pack", [sys.executable, MCP_CALL, "console",

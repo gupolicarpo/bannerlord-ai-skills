@@ -2,8 +2,9 @@
 # 1) bin\Win64_Shipping_wEditor\Bannerlord.exe "/singleplayer _MODULES_*...*_MODULES_" (the args the launcher would pass)
 # 2) wait for the main menu (rgl_log line "TopScreen: GauntletInitialScreen")
 # 3) bring the game window to the front and press Ctrl+E (MBInitialScreenBase.OnFrameTick: Ctrl+E = OnEditModeEnterPress)
-# 4) optionally confirm edit mode through an editor bridge (env BL_EDITOR_BRIDGE = path of a script whose "ping" prints
-#    "edit_mode": true; not included in this plugin). Without it the script only sends Ctrl+E and tells you to check.
+# 4) confirm edit mode through the bundled editor bridge (editor-bridge/ in this plugin) when the BLEditorBridge module is
+#    installed: it is added to the module list and its "ping" must report "edit_mode": true. BL_EDITOR_BRIDGE overrides
+#    the helper script. Without the bridge the script only sends Ctrl+E and tells you to check on screen.
 # NOTE: "/editor_only" is NOT a way in: it loads resources and quits.
 # Usage: powershell -NoProfile -File kit_launch.ps1 [-Modules "Native*SandBoxCore*Sandbox*StoryMode*CustomBattle*<BL_MODULE>"]
 param(
@@ -14,7 +15,10 @@ param(
 $gameDir = if ($env:BANNERLORD_DIR) { $env:BANNERLORD_DIR } else { "C:\Program Files (x86)\Steam\steamapps\common\Mount & Blade II Bannerlord" }
 $bin = "$gameDir\bin\Win64_Shipping_wEditor"
 $logs = "$env:ProgramData\Mount and Blade II Bannerlord\logs"
-$bridge = $env:BL_EDITOR_BRIDGE   # optional
+$bridgeModule = Test-Path "$gameDir\Modules\BLEditorBridge\SubModule.xml"
+$bundled = Join-Path $PSScriptRoot "..\..\..\editor-bridge\mcp_server\mcp_call.py"
+$bridge = if ($env:BL_EDITOR_BRIDGE) { $env:BL_EDITOR_BRIDGE } elseif ($bridgeModule -and (Test-Path $bundled)) { (Resolve-Path $bundled).Path } else { $null }
+if ($bridgeModule -and $Modules -notmatch 'BLEditorBridge') { $Modules = "$Modules*BLEditorBridge" }
 Add-Type @"
 using System; using System.Runtime.InteropServices;
 public static class K {

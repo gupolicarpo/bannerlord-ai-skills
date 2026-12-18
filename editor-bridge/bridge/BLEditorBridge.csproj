@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BLEditorBridge</AssemblyName>
+    <RootNamespace>BLEditorBridge</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Nullable>disable</Nullable>
+    <Deterministic>true</Deterministic>
+    <BannerlordDir Condition="'$(BANNERLORD_DIR)' != ''">$(BANNERLORD_DIR)</BannerlordDir>
+    <BannerlordDir Condition="'$(BannerlordDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Mount &amp; Blade II Bannerlord</BannerlordDir>
+    <BannerlordBin>$(BannerlordDir)\bin\Win64_Shipping_wEditor\</BannerlordBin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="commands\**" />
+    <EmbeddedResource Remove="commands\**" />
+    <None Remove="commands\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="TaleWorlds.Library"><HintPath>$(BannerlordBin)TaleWorlds.Library.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.Engine"><HintPath>$(BannerlordBin)TaleWorlds.Engine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.DotNet"><HintPath>$(BannerlordBin)TaleWorlds.DotNet.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.Core"><HintPath>$(BannerlordBin)TaleWorlds.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.MountAndBlade"><HintPath>$(BannerlordBin)TaleWorlds.MountAndBlade.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.ModuleManager"><HintPath>$(BannerlordBin)TaleWorlds.ModuleManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Newtonsoft.Json"><HintPath>$(BannerlordBin)Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="StageModule" AfterTargets="Build">
+    <ItemGroup>
+      <BridgeDll Include="$(OutDir)BLEditorBridge.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BridgeDll)" DestinationFolder="$(MSBuildProjectDirectory)\..\Module\BLEditorBridge\bin\Win64_Shipping_wEditor\" />
+    <Copy SourceFiles="@(BridgeDll)" DestinationFolder="$(MSBuildProjectDirectory)\..\Module\BLEditorBridge\bin\Win64_Shipping_Client\" />
+  </Target>
+
+</Project>

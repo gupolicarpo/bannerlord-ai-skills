@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+bin/
+obj/
+shots_out/
+editor-bridge/Module/BLEditorBridge/commands/

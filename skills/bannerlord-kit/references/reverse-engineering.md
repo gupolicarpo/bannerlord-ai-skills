@@ -17,13 +17,13 @@ Kit 1.5.7 (native decompilation with Ghidra, managed decompilation with ilspycmd
   Kit does not export FBX), Qt slots `on_reimport` and `on_file_import_settings`. No scripting function imports, exports or
   saves a scene. [PROVEN]
 
-## Optional editor bridge (not included)
+## Editor bridge (bundled: `editor-bridge/`)
 
-A custom module can expose entities, camera, screenshot, render of any camera, environment, terrain and a `console`
-command that runs **any** of the 544 Kit console commands (`Utilities.ExecuteCommandLineCommand`) to an MCP server. This
-plugin does not ship one. Everywhere below, "through the bridge" means "through the Kit console, by whatever means you
-have"; the UI-automation scripts need no bridge. Optional: set `BL_EDITOR_BRIDGE` to a script that answers `ping` for
-`kit_launch.ps1`.
+The `BLEditorBridge` module exposes entities, camera, screenshot, render of any camera, environment, terrain and a
+`console` command that runs **any** of the Kit console commands (`Utilities.ExecuteCommandLineCommand`; list in
+`editor-bridge/console_commands_kit_1.5.6.txt`) to the `bannerlord-editor` MCP server. "Through the bridge" below means
+that. New capabilities are added as commands in `editor-bridge/bridge/commands/` and hot-reload while the Kit is open.
+The UI-automation scripts need no bridge.
 
 ## What can be unlocked, in order of value
 

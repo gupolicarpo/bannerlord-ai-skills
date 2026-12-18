@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/BUTR/Bannerlord.XmlSchemas/master/SubModule.xsd">
+  <Name value="Bannerlord Editor Bridge" />
+  <Id value="BLEditorBridge" />
+  <Version value="v0.4.0" />
+  <DefaultModule value="false" />
+  <SingleplayerModule value="true" />
+  <MultiplayerModule value="false" />
+  <Official value="false" />
+  <DependedModules>
+    <DependedModule Id="Native" />
+  </DependedModules>
+  <SubModules>
+    <SubModule>
+      <Name value="BLEditorBridge" />
+      <DLLName value="BLEditorBridge.dll" />
+      <SubModuleClassType value="BLEditorBridge.BlEditorBridgeSubModule" />
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+      </Tags>
+    </SubModule>
+  </SubModules>
+</Module>

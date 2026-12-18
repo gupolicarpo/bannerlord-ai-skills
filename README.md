@@ -15,6 +15,7 @@ You keep doing the creative work (modeling, design). You say "send it to the Kit
 | **bannerlord-texturing** | `_d` / `_s` / `_n` maps in Bannerlord's format: baking, Substance Painter preset, PBR conversion, glow, alpha. |
 | **bannerlord-kit** | Drives the Modding Kit through Windows UI automation: launch, Resource Browser, import, materials, animation clips, GUI sprite sheets, publishing the module. Includes reverse-engineering notes on the editor. |
 | **bannerlord-creature** | New monsters/creatures: custom skeleton, physics capsules, Monster XML, action sets, mounts. |
+| **editor-bridge** (not a skill) | A Modding Kit module + MCP server (`bannerlord-editor`) that lets the assistant control the scene editor: spawn and move prefabs, read the selection, raycast, render views, edit terrain and run any Kit console command. Used automatically by the Kit and pipeline skills when installed. See `editor-bridge/README.md`. |
 | **bannerlord-query** | Read-only lookups in the installed game: does this item/id exist, search ModuleData XML, list modules, check broken references before testing, validate XML names against the XSD. |
 
 ## Requirements
@@ -23,7 +24,8 @@ You keep doing the creative work (modeling, design). You say "send it to the Kit
 - [Claude Code](https://claude.com/claude-code)
 - Mount & Blade II: Bannerlord and the **Bannerlord Modding Kit**
 - [Blender](https://www.blender.org/) 4.x
-- Python 3.10+ (for the query and sprite scripts)
+- Python 3.10+ (for the query and sprite scripts, and the editor bridge's MCP server)
+- .NET SDK 6+ (only to build the editor bridge)
 - Optional: Substance Painter (texturing)
 
 ## Install
@@ -36,6 +38,13 @@ In Claude Code:
 ```
 
 Or copy the folders in `skills/` into your mod project's `.claude/skills/` folder.
+
+Optional, for scene-editor control and one-step reimport: install the editor bridge once, with the game and the Kit closed
+(needs the .NET SDK):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File editor-bridge/install.ps1
+```
 
 ## Configure
 

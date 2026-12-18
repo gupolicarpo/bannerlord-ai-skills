@@ -36,7 +36,7 @@ ALWAYS start with `--dry-run`: it prints each command and touches nothing outsid
 full version after a big update, and the user decides that.
 
 Optional editor console helper: stages d (Resource Browser step) and f use a helper that sends console commands to the
-running Kit (`resource.pack_folder`). It is not included; point `BL_EDITOR_MCP_CALL` to your own script if you have one.
+running Kit (`resource.pack_folder`). It uses the bundled editor bridge (`${CLAUDE_PLUGIN_ROOT}/editor-bridge`) when the `BLEditorBridge` module is installed; `BL_EDITOR_MCP_CALL` overrides the helper script.
 Without it, stage f stops with a message and you re-import the changed files by hand.
 
 ## Safety rules (the script already enforces them; do not work around them)
