@@ -37,7 +37,22 @@ In Claude Code:
 /plugin install bannerlord-modding@bannerlord-modding
 ```
 
-Or copy the folders in `skills/` into your mod project's `.claude/skills/` folder.
+### Install from the zip
+
+1. Unzip the package anywhere (for example `C:\Tools\bannerlord-ai-skills`). Make sure the hidden `.claude-plugin`
+   folder came along.
+2. In Claude Code, add the unzipped folder as a local plugin source and install it:
+
+   ```
+   /plugin marketplace add C:\Tools\bannerlord-ai-skills
+   /plugin install bannerlord-modding@bannerlord-modding
+   ```
+
+3. Restart Claude Code.
+
+Install it as a plugin: do not just copy `skills/` into `.claude/skills`. The skills find their scripts and the editor
+bridge through `${CLAUDE_PLUGIN_ROOT}`, which Claude Code sets only for installed plugins, and the editor tools
+(`bannerlord-editor` MCP server) come only with the plugin.
 
 Optional, for scene-editor control and one-step reimport: install the editor bridge once, with the game and the Kit closed
 (needs the .NET SDK):
