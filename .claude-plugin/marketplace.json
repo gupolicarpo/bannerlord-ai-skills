@@ -1,0 +1,13 @@
+{
+  "name": "bannerlord-modding",
+  "owner": {
+    "name": "Bannerlord modding community"
+  },
+  "plugins": [
+    {
+      "name": "bannerlord-modding",
+      "source": "./",
+      "description": "Bannerlord modding skills: Blender -> Modding Kit asset pipeline, textures, creatures and game data queries."
+    }
+  ]
+}
